@@ -92,6 +92,14 @@ namespace KeyboardChatterBlocker
                 case "Tab": key = Keys.Tab; break;
                 case "Enter": key = Keys.Enter; break;
                 case "Escape": key = Keys.Escape; break;
+                case "Left Ctrl": key = Keys.LControlKey; break;
+                case "Right Ctrl": key = Keys.RControlKey; break;
+                case "Left Alt": key = Keys.LMenu; break;
+                case "Right Alt": key = Keys.RMenu; break;
+                case "Left Shift": key = Keys.LShiftKey; break;
+                case "Right Shift": key = Keys.RShiftKey; break;
+                case "Left Windows": key = Keys.LWin; break;
+                case "Right Windows": key = Keys.RWin; break;
                 case "Mouse Left": key = KeysHelper.KEY_MOUSE_LEFT; break;
                 case "Mouse Right": key = KeysHelper.KEY_MOUSE_RIGHT; break;
                 case "Mouse Middle (M3)": key = KeysHelper.KEY_MOUSE_MIDDLE; break;
