@@ -15,8 +15,28 @@ namespace KeyboardChatterBlocker
     {
         /// <summary>
         /// Folder path where config and related files will be stored.
+        /// This is the executable's folder for portable copies, and local app data when that folder is in Program Files or the user can't write to it, such as with Chocolatey installs.
         /// </summary>
-        public static readonly string ConfigFolder = Application.ExecutablePath.Contains("Program Files") ? $"{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}/KeyboardChatterBlocker" : Path.GetDirectoryName(Application.ExecutablePath);
+        public static readonly string ConfigFolder = Application.ExecutablePath.Contains("Program Files") || !IsFolderWritable(Path.GetDirectoryName(Application.ExecutablePath))
+            ? $"{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}/KeyboardChatterBlocker" : Path.GetDirectoryName(Application.ExecutablePath);
+
+        /// <summary>
+        /// Returns whether the current user can create files in the given folder.
+        /// </summary>
+        public static bool IsFolderWritable(string folder)
+        {
+            try
+            {
+                using (File.Create(Path.Combine(folder, Path.GetRandomFileName()), 1, FileOptions.DeleteOnClose))
+                {
+                    return true;
+                }
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
 
         /// <summary>
         /// Location of the config file.
